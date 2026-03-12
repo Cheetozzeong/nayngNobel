@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+:root {
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --font-body: "Apple SD Gothic Neo", "Malgun Gothic", "Segoe UI", sans-serif;
+  --background: #f4efe7;
+  --foreground: #20170f;
+  --surface: rgba(255, 250, 244, 0.82);
+  --surface-strong: rgba(255, 248, 239, 0.96);
+  --line: rgba(78, 56, 42, 0.14);
+  --accent: #af4f2b;
+  --accent-soft: #f4c6ad;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-body), sans-serif;
+  background-image:
+    radial-gradient(circle at top left, rgba(244, 198, 173, 0.7), transparent 30%),
+    radial-gradient(circle at top right, rgba(123, 153, 136, 0.18), transparent 25%),
+    linear-gradient(180deg, #f8f3ea 0%, #f1e9dd 100%);
+}
+
+a {
+  color: inherit;
+}
+
+::selection {
+  background: rgba(175, 79, 43, 0.18);
+}
+
+.glass-panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(57, 33, 18, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.glass-panel-strong {
+  background: var(--surface-strong);
+  border: 1px solid var(--line);
+  box-shadow: 0 24px 80px rgba(57, 33, 18, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.section-title {
+  font-family: var(--font-display), serif;
+}
+
+.field {
+  width: 100%;
+  border-radius: 16px;
+  border: 1px solid rgba(78, 56, 42, 0.12);
+  background: rgba(255, 251, 246, 0.9);
+  padding: 0.85rem 1rem;
+  outline: none;
+  transition:
+    border-color 160ms ease,
+    box-shadow 160ms ease,
+    transform 160ms ease;
+}
+
+.field:focus {
+  border-color: rgba(175, 79, 43, 0.45);
+  box-shadow: 0 0 0 4px rgba(175, 79, 43, 0.08);
+}
+
+.label {
+  margin-bottom: 0.45rem;
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: rgba(32, 23, 15, 0.78);
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border-radius: 999px;
+  border: 1px solid rgba(78, 56, 42, 0.12);
+  background: rgba(255, 248, 239, 0.82);
+  padding: 0.4rem 0.72rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+}
+
+.accent-button {
+  border-radius: 999px;
+  background: var(--accent);
+  color: #fff8f2;
+  transition:
+    transform 160ms ease,
+    box-shadow 160ms ease,
+    opacity 160ms ease;
+}
+
+.accent-button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(175, 79, 43, 0.24);
+}
+
+.muted-button {
+  border-radius: 999px;
+  border: 1px solid rgba(78, 56, 42, 0.14);
+  background: rgba(255, 251, 246, 0.84);
+  transition: background 160ms ease;
+}
+
+.muted-button:hover {
+  background: rgba(250, 240, 230, 1);
+}
